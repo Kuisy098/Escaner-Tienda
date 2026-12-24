@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Catálogo de la tienda</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <button data-ir="inicio">Inicio</button>
+    <strong>Mi tienda</strong>
+    <button data-ir="ajustes">Ajustes</button>
+  </header>
+  <p id="aviso" role="status" hidden></p>
+
+  <main>
+    <section id="inicio">
+      <button id="btnEscanear" class="escanear"><span class="barras"></span>Escanear producto</button>
+      <button id="btnManual">Agregar manualmente</button>
+      <button data-ir="catalogo">Ver catálogo</button>
+    </section>
+
+    <section id="scan" hidden>
+      <div class="visor"><video id="video" autoplay muted playsinline></video><i></i></div>
+      <p>Centra el código en la línea, a unos 15 cm.</p>
+      <button data-ir="inicio">Cancelar</button>
+    </section>
+
+    <section id="ficha" hidden>
+      <h2 id="fichaTitulo"></h2>
+      <div id="fichaDatos"></div>
+      <button class="primario" id="btnOtro">Escanear otro</button>
+    </section>
+
+    <section id="registro" hidden>
+      <h2>Producto nuevo</h2>
+      <form id="form">
+        <label>Código de barras<input name="codigo_barras" inputmode="numeric" pattern="\d{8}|\d{12,13}" placeholder="Vacío si no tiene"></label>
+        <label>Nombre<input name="nombre" required></label>
+        <button class="primario" id="btnGuardar">Guardar y seguir</button>
+      </form>
+    </section>
+
+    <section id="catalogo" hidden>
+      <h2>Catálogo</h2>
+      <input id="filtro" type="search" placeholder="Buscar por nombre o código">
+      <p id="total"></p>
+      <ul id="lista"></ul>
+    </section>
+
+    <section id="ajustes" hidden>
+      <h2>Conexión con tu hoja</h2>
+      <form id="formAjustes">
+        <label>URL de la aplicación web<input name="url" type="url" required placeholder="https://script.google.com/macros/s/…/exec"></label>
+        <label>Clave de acceso<input name="clave" type="password" required></label>
+        <button class="primario">Guardar y probar</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
